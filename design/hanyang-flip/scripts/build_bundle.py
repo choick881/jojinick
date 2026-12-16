@@ -46,6 +46,7 @@ START = f"""HY FLIP 결과물 — 시작하기
 
 ■ 2. 폴더 안내
   proposal/  과제 제안서 PDF · 스튜디오 예약 개선방안 PDF · 과제 계획서 폼 답안지(form-answers.md)
+  apply/     교수 제작 신청서 화면 (apply.html)
   booking/   스튜디오 예약 화면 (booking.html = 교수용, admin.html = 담당자용)
   home/      홈페이지 시안 (home-final.html = 확정본)
   detail/    사업 상세페이지 시안 (detail-final.html = 확정본)

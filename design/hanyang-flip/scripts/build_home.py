@@ -15,6 +15,7 @@ from site_kit import C, IMG_JS, PLAY, emblem_ph, head, icon, img, logo
 
 OUT = Path(__file__).resolve().parent.parent / "home"
 DETAIL = "../detail/detail-final.html"
+APPLY = "../apply/apply.html"
 
 SLOGAN = ["수업을 뒤집으면,", "배움이 깊어집니다"]
 HOME_SUB = "HY FLIP 은 교수님의 강의를 플립러닝 영상 콘텐츠로 만드는 한양 플립러닝 콘텐츠 개발 사업입니다."
@@ -26,7 +27,7 @@ VALUES = [("전문 제작", "방송 PD·촬영감독·편집자가 한 팀으로
           ("교수설계 컨설팅", "수업 전 영상과 수업 중 활동이 맞물리도록 차시 구성을 함께 설계합니다."),
           ("AI 후반작업", "AI 자막·더빙·요약·챕터 분할로 더 빠르게, 더 많은 학습자에게 닿습니다.")]
 
-QHREF = {"제작 신청": f"{DETAIL}#apply", "스튜디오 예약": "../booking/booking.html", "자주 묻는 질문": f"{DETAIL}#faq"}
+QHREF = {"제작 신청": f"{APPLY}", "스튜디오 예약": "../booking/booking.html", "자주 묻는 질문": f"{DETAIL}#faq"}
 
 CSS_HOME = """
 .lang{font:700 12.5px/1 var(--sans);letter-spacing:.1em;border:1px solid currentColor;padding:8px 9px;border-radius:2px;opacity:.85;flex:none}
@@ -115,8 +116,8 @@ def nav(dark):
     cls = "nav-dk" if dark else "nav"
     return (f'<header class="{cls}"><div class="w">'
             f'<a class="brand" href="#">{logo("mark", 40)}<span><b>HY FLIP</b><small>한양 플립러닝 콘텐츠 개발 사업</small></span></a>'
-            f'<nav>{links}</nav>{emblem_ph()}<a class="btn gold sm" href="{DETAIL}#apply">제작 신청</a>'
-            f'<a class="lang" href="home-en.html" lang="en" title="English">EN</a></div></header>')
+            f'<nav>{links}</nav>{emblem_ph()}<a class="btn gold sm" href="{APPLY}">제작 신청</a>'
+            f'<a class="lang" href="../home/home-en.html" lang="en" title="English">EN</a></div></header>')
 
 
 def footer():
@@ -171,7 +172,7 @@ def home_1():
   <div class="rec"><i></i>NOW RECRUITING · 2026 HY FLIP</div>
   <h1>{SLOGAN[0]}<br><span>{SLOGAN[1]}</span></h1>
   <p class="sub">{HOME_SUB}</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
+  <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
 </div></section>
 <div class="w"><nav class="quick" aria-label="바로가기">{quick}</nav></div>
 
@@ -212,7 +213,7 @@ def home_2():
     <h1>{SLOGAN[0]}<br>{SLOGAN[1]}</h1>
     <div class="rule"></div>
     <p class="sub">{HOME_SUB}</p>
-    <div class="btns"><a class="btn primary" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>
+    <div class="btns"><a class="btn primary" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>
       <a class="btn ghost" href="{DETAIL}">사업 자세히 보기</a></div>
     {img('studio-hero', label='studio-hero (교수 촬영 장면)')}
   </div>
@@ -241,7 +242,7 @@ def home_2():
 <section class="dk-cta">{img('campus-dusk', label='campus-dusk (캠퍼스 야경)')}{logo('seal', 620, 'seal-wm')}<div class="w">
   <div class="eyebrow">APPLY</div>
   <h2>{C['cta_h']}</h2><p>{C['cta_p']}</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
+  <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
 </div></section>
 {footer()}
 {IMG_JS}
@@ -262,9 +263,9 @@ def home_3():
     <div class="rec"><i></i>NOW RECRUITING · 2026 HY FLIP</div>
     <h1>{SLOGAN[0]}<br><span>{SLOGAN[1]}</span></h1>
     <p>{HOME_SUB}</p>
-    <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
+    <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
   </div>
-  <a class="tile gold" href="{DETAIL}#apply"><div class="top">{icon(i1, 28)}{icon('arrow', 22)}</div><div><b>{t1}</b><span>{d1}</span></div></a>
+  <a class="tile gold" href="{APPLY}"><div class="top">{icon(i1, 28)}{icon('arrow', 22)}</div><div><b>{t1}</b><span>{d1}</span></div></a>
   <a class="tile" href="../booking/booking.html"><div class="top">{icon(i2, 28)}{icon('arrow', 22)}</div><div><b>{t2}</b><span>{d2}</span></div></a>
   <a class="tile" href="#"><div class="top">{icon(i3, 28)}{icon('arrow', 22)}</div><div><b>{t3}</b><span>{d3}</span></div></a>
   <a class="tile" href="{DETAIL}#faq"><div class="top">{icon(i4, 28)}{icon('arrow', 22)}</div><div><b>{t4}</b><span>{d4}</span></div></a>
@@ -287,7 +288,7 @@ def home_3():
 <section class="dk-cta">{img('campus-dusk', label='campus-dusk (캠퍼스 야경)')}{logo('seal', 620, 'seal-wm')}<div class="w">
   <div class="eyebrow">APPLY</div>
   <h2>{C['cta_h']}</h2><p>{C['cta_p']}</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>
+  <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>
     <a class="btn wline" href="{DETAIL}">사업 자세히 보기</a></div>
   <small>{C['contact']} (예시)</small>
 </div></section>
@@ -307,7 +308,7 @@ def home_final():
   <div class="rec"><i></i>NOW RECRUITING · 2026 HY FLIP</div>
   <h1>{SLOGAN[0]}<br><span>{SLOGAN[1]}</span></h1>
   <p class="sub">{HOME_SUB}</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
+  <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>{PLAY_BTN}</div>
 </div></section>
 <div class="w"><nav class="quick" aria-label="바로가기">{quick}</nav></div>
 
@@ -337,7 +338,7 @@ def home_final():
 <section class="dk-cta">{img('campus-dusk', label='campus-dusk (캠퍼스 야경)')}{logo('seal', 620, 'seal-wm')}<div class="w">
   <div class="eyebrow">APPLY</div>
   <h2>{C['cta_h']}</h2><p>{C['cta_p']}</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">제작 신청하기 {icon('arrow', 18)}</a>
+  <div class="btns"><a class="btn gold" href="{APPLY}">제작 신청하기 {icon('arrow', 18)}</a>
     <a class="btn wline" href="{DETAIL}">사업 자세히 보기</a></div>
   <small>{C['contact']} (예시)</small>
 </div></section>

@@ -69,6 +69,8 @@ def main():
              "영상 히어로 + 바로가기 + 공지·일정 카드"),
         card("home/home-en.html", "shots/home-en-desktop.png", "English Homepage (영문 홈)",
              "외국인 교수자·유학생용 — 영어·다국어 콘텐츠 개발 서비스 · KO/EN 전환"),
+        card("apply/apply.html", "shots/apply-desktop.png", "제작 신청서 (교수용)",
+             "신청자·강의·제작 희망 입력 → AI 사전 점검 → 제출 · 시트 자동 기록"),
         card("booking/booking.html", "shots/booking-desktop.png", "스튜디오 예약 (교수용)",
              "빈 시간 선택 → AI 사전 검토 → 규칙 충족 시 자동 확정"),
         card("booking/admin.html", "shots/admin-desktop.png", "예약 관리 (담당자용)",

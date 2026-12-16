@@ -15,6 +15,7 @@
 | 7. 셀프 스튜디오 예약·승인 AI 자동화 | ✅ 개선방안 A4 3쪽 + 화면 프로토타입 (구글 캘린더 직접 입력 → 웹 예약·AI 사전 검토·규칙 충족 시 자동 승인, 예외만 담당자) · 제안서 M3에 반영 | `proposal/studio-booking.pdf` · `booking/booking.html`(교수용) · `booking/admin.html`(담당자용) — 다시 만들기 `python3 scripts/build_booking.py` |
 | 8. 내려받기 묶음 | ✅ 단일 파일 뷰어(압축 안 풀고 열어도 사진·화면·PDF 정상) + 전체/핵심 ZIP | `python3 scripts/build_bundle.py` → `dist/HY_FLIP_한눈에보기.html`, `dist/HY_FLIP_전체결과물.zip`, `dist/HY_FLIP_핵심문서.zip` (dist 는 커밋 안 함) |
 | 9. 영문 홈페이지 (외국인 교수자·유학생) | ✅ 영어·다국어 콘텐츠 개발 서비스 6종 · 유학생 학습 안내 · KO/EN 전환 링크 | `home/home-en.html` — 다시 만들기 `python3 scripts/build_home_en.py` |
+| 10. 교수 제작 신청서 | ✅ 화면 프로토타입 (신청자·강의·제작 희망 → AI 사전 점검 → 제출 · 시트 자동 기록 · PD 배정) · 홈·상세페이지의 [제작 신청] 버튼 연결 | `apply/apply.html` — 다시 만들기 `python3 scripts/build_apply.py` |
 
 ## 파일 안내
 - `prompts/` — Claude Design(claude.ai/design)에 그대로 붙여넣는 메타 프롬프트 + GPT 이미지 프롬프트
