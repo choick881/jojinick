@@ -17,29 +17,31 @@ OUT = Path(__file__).resolve().parent.parent / "home"
 DETAIL = "../detail/detail-final.html"
 BOOKING = "../booking/booking.html"
 KO_NOTE = "Korean form · English guide available"
+# AI 후반작업(자막·더빙·요약)은 2단계 사업 예정 — SERVICES 의 네 번째 값 True 로 표시
+PHASE2 = '<span class="phase2">Phase 2</span>'
 
 MENU = [("About", "#about"), ("Services", "#services"), ("For Students", "#students"),
         ("Studios", "#studios"), ("FAQ", "#faq")]
 QUICK = [("arrow", "Request Production", "../apply/apply.html", KO_NOTE),
          ("calendar", "Book a Studio", BOOKING, "AI pre-check · instant confirmation"),
-         ("cc", "Multilingual Captions", "#services", "Korean · English · Chinese"),
+         ("cc", "Multilingual Captions", "#services", "Korean · English · Chinese · Phase 2"),
          ("help", "FAQ", "#faq", "Language, cost, copyright")]
 SERVICES = [("camera", "English Lecture Video Production", "Plan, film and edit your course videos in English with a producer, camera crew and editor."),
-            ("cc", "Bilingual AI Captions (KO/EN)", "AI drafts captions on filming day; our editors proofread every line before release."),
-            ("mic", "AI Multilingual Dubbing", "Create English, Korean or Chinese versions of a lecture in a voice close to your own."),
+            ("cc", "Bilingual AI Captions (KO/EN)", "AI drafts captions on filming day; our editors proofread every line before release.", True),
+            ("mic", "AI Multilingual Dubbing", "Create English, Korean or Chinese versions of a lecture in a voice close to your own.", True),
             ("book", "Instructional Design in English", "Design pre-class videos and in-class activities together with an English-speaking consultant."),
-            ("doc", "AI Summaries & Quizzes", "Each episode comes with an English summary and check-up quiz for self-study."),
+            ("doc", "AI Summaries & Quizzes", "Each episode comes with an English summary and check-up quiz for self-study.", True),
             ("calendar", "Studio Booking with English Guide", "Pick an open slot online; rules are checked automatically and you get confirmation and reminders.")]
 FLIP_ROWS = [("Before class", "No preview · read the textbook", "Learn key concepts from short videos"),
              ("In class", "Listen to a one-way lecture", "Discuss, practice and solve problems"),
              ("After class", "Do assignments alone", "Go deeper with feedback")]
 STUDENT = [("Watch before class", "Short videos (10–15 min) with chapters, so you can pause, replay and study at your own pace."),
-           ("Choose your caption language", "Turn on Korean, English or Chinese captions, and use the AI summary to check key terms."),
+           ("Choose your caption language", "Turn on captions in your language and check key terms in the AI summary — AI captions and summaries arrive in Phase 2."),
            ("Join the discussion in class", "Come prepared with questions — class time is for discussion, teamwork and practice.")]
 STEPS = [("01", "Apply", "Submit the online request form", "1 day", "Syllabus"),
          ("02", "Plan", "Instructional design consulting · episode outline · script", "1–2 weeks", "Lecture notes · slides"),
          ("03", "Film", "Professional studio with teleprompter support", "2 hrs per session", "Just your schedule"),
-         ("04", "Edit & Review", "AI captions · graphics · final review, then upload to the LMS", "2–3 weeks", "One review round")]
+         ("04", "Edit & Review", "Graphics · final review, then upload to the LMS", "2–3 weeks", "One review round")]
 STUDIOS = [("studio-hero", "Lecture Studio", "Sound-treated · teleprompter · 3-point lighting"),
            ("chroma", "Chroma-key Studio", "Virtual classroom backgrounds"),
            ("lightboard", "Lightboard", "Write while facing the camera"),
@@ -49,7 +51,7 @@ COURSES = [("thumb-3", "Global Communication English", "International Studies ·
            ("thumb-2", "Engineering Mathematics I — Lightboard", "Engineering · 15 episodes · EN captions"),
            ("thumb-4", "Media Literacy in the Age of AI", "General Education · 8 episodes · KO/EN")]
 FAQ = [("Can I produce my course entirely in English?", "Yes. Planning meetings, scripts, filming guidance and captions can all be in English."),
-       ("Which caption and dubbing languages are supported?", "Korean, English and Chinese to start. Other languages can be added on request. (Example)"),
+       ("Which caption and dubbing languages are supported?", "AI captions and dubbing are planned for Phase 2, starting with Korean, English and Chinese. (Example)"),
        ("Is there a cost?", "Selected faculty receive full support for planning, filming and editing. (Example)"),
        ("Who owns the finished videos?", "Copyright is shared by the instructor and the university under the agreement, for use in the LMS and open courses."),
        ("I am an international student. How do I use these videos?", "Open the course in the LMS, turn on captions in your language, and use the chapters and summary to review.")]
@@ -74,7 +76,8 @@ def nav():
 def page():
     quick = "".join(f'<a href="{h}">{icon(i, 30)}<b>{t}</b><span>{d}</span><span class="go">{icon("arrow", 18)}</span></a>'
                     for i, t, h, d in QUICK)
-    services = "".join(f'<li>{icon(i, 40)}<div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in SERVICES)
+    services = "".join(f'<li>{icon(i, 40)}<div><h3>{t}{PHASE2 if later else ""}</h3><p>{d}</p></div></li>'
+                       for i, t, d, *later in SERVICES)
     rows = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="on">{c}</td></tr>' for a, b, c in FLIP_ROWS)
     student = "".join(f'<li><div class="num">0{i}</div><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STUDENT, 1))
     frames = "".join(f'<div class="dk-frame"><div class="take">TAKE {n}</div><div class="n">{n}</div><h3>{t}</h3><p>{d}</p>'
@@ -94,7 +97,7 @@ def page():
 <div class="w"><nav class="quick" aria-label="Quick links">{quick}</nav></div>
 
 <section class="s" id="services" style="padding-top:88px"><div class="w">
-  {sh('SERVICES', 'Content Development Services for International Faculty', 'From planning to multilingual release — you focus on teaching, we handle production in your language.')}
+  {sh('SERVICES', 'Content Development Services for International Faculty', 'From planning to release — you focus on teaching, we handle production in your language. AI services marked Phase 2 are planned for the next stage.')}
   <ul class="ai">{services}</ul>
 </div></section>
 
@@ -134,7 +137,7 @@ def page():
 <section class="dk-cta" id="apply">{img('campus-dusk', label='campus-dusk (campus at dusk)')}{logo('seal', 620, 'seal-wm')}<div class="w">
   <div class="eyebrow">APPLY</div>
   <h2>Flip your class next semester</h2><p>The request form takes about five minutes. A producer will contact you within a week — in English if you prefer.</p>
-  <div class="btns"><a class="btn gold" href="{DETAIL}#apply">Request Production {icon('arrow', 18)}</a>
+  <div class="btns"><a class="btn gold" href="../apply/apply.html">Request Production {icon('arrow', 18)}</a>
     <a class="btn wline" href="{BOOKING}">Book a Studio</a></div>
   <small>{KO_NOTE} · {CONTACT} (Example)</small>
 </div></section>
@@ -148,6 +151,7 @@ def page():
 
 
 EN_CSS = """
+.phase2{display:inline-block;margin-left:8px;font:700 11px/1 var(--sans);letter-spacing:.06em;color:#7A5A0E;background:#FFF4D8;border:1px solid #E9D49A;padding:4px 7px;border-radius:2px;vertical-align:3px}
 .bento.four{grid-template-columns:repeat(4,1fr);grid-auto-rows:300px}
 .bento.four figure{grid-column:auto!important;grid-row:auto!important}
 @media (max-width:960px){.bento.four{grid-template-columns:1fr 1fr}}
