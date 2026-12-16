@@ -802,7 +802,7 @@ def page_final():
 </div></section>
 
 <section class="s alt" id="ai"><div class="w">
-  {sh('05 — AI', 'AI 로 더 빠르고, 더 넓게', '반복 작업은 AI 가, 최종 품질은 사람이 책임집니다.')}
+  {sh('05 — AI · 2단계 예정', 'AI 로 더 빠르고, 더 넓게', '<b>2단계 사업에서 제공 예정</b>입니다. 반복 작업은 AI 가, 최종 품질은 사람이 책임집니다.')}
   <ul class="ai">{ai}</ul>
 </div></section>
 

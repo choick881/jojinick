@@ -1,8 +1,9 @@
 """교수 제작 신청서 프로토타입 → apply/apply.html
 
-흐름: 신청자 정보 → 강의 정보(강의계획서) → 제작 희망(유형·차시·AI 서비스·수업 활동 계획)
+흐름: 신청자 정보 → 강의 정보(강의계획서) → 제작 희망(유형1·2 · 차시 · 수업 활동 계획)
       → AI 사전 점검(필수 항목·지원 대상·차시 수·일정·플립러닝 설계) → 제출
       → 접수 메일 · 시트 자동 기록 · 담당 PD 배정 · 12.10 선정 발표
+AI 후반작업(자막·더빙·요약·챕터)은 2단계 사업 예정이라 선택 칸 대신 안내만 둠.
 수집 항목은 제안서 원칙(성명·소속·연락처·과목 최소 수집)을 따름. 화면의 값은 모두 예시입니다.
   python scripts/build_apply.py
 """
@@ -18,8 +19,6 @@ OUT = Path(__file__).resolve().parent.parent / "apply"
 
 COLLEGES = ["경영대학", "경제금융대학", "공과대학", "국제학부", "사범대학", "사회과학대학", "예술체육대학",
             "의과대학", "인문과학대학", "자연과학대학", "정책과학대학"]
-AI_SERVICES = [("cc", "AI 자막 (한/영)", True), ("mic", "AI 다국어 더빙", False),
-               ("doc", "요약 · 퀴즈 자동 생성", True), ("chapters", "챕터 자동 분할", True)]
 
 CSS_APPLY = """
 .types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -27,10 +26,8 @@ CSS_APPLY = """
 .types label small{display:block;color:var(--muted);font-size:12px}
 .types label:has(input:checked){border-color:var(--hy);background:#F1F6FC;box-shadow:inset 0 0 0 1px var(--hy)}
 .types input{margin-top:4px;accent-color:var(--hy)}
-.svc{display:flex;flex-wrap:wrap;gap:8px}
-.svc label{display:flex;align-items:center;gap:6px;border:1px solid #cfd6e1;padding:8px 12px;font-size:14px;cursor:pointer;background:#fff}
-.svc label:has(input:checked){border-color:var(--hy);color:var(--hy);background:#F1F6FC}
-.svc input{accent-color:var(--hy)}
+.later{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;background:var(--ivory);border:1px dashed #cfd6e1;font-size:13px;color:var(--muted)}
+.later b{color:var(--deep)} .later .ic{color:var(--gold);flex:none}
 .full{grid-column:1/-1}
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -103,11 +100,10 @@ def field(label, inner, cls=""):
 def apply_page():
     colleges = '<option value="">선택</option>' + "".join(
         f'<option{" selected" if c == "경영대학" else ""}>{c}</option>' for c in COLLEGES)
-    descs = ["PPT 위에 설명 · 가장 빠른 제작", "타블릿에 판서하며 설명", "유리칠판에 판서 · 정면 촬영", "전자칠판에 PPT 판서"]
+    descs = ["PPT 위에 설명 · 가장 빠른 제작", "타블릿에 판서하며 설명"]
     types = "".join(f'<label><input type="radio" name="type" data-t="{t.split(" ", 1)[1]}"{" checked" if i == 0 else ""}>'
                     f'<span><b>{t}</b><small>{d}</small></span></label>' for i, (t, d) in enumerate(zip(TYPES, descs)))
     sessions = "".join(f'<option{" selected" if n == 12 else ""}>{n}</option>' for n in range(6, 17))
-    svc = "".join(f'<label><input type="checkbox"{" checked" if on else ""}>{icon(k, 16)}{t}</label>' for k, t, on in AI_SERVICES)
     plan = ("영상으로 개념을 먼저 보고, 수업 시간에는 실제 기업 데이터를 조별로 분석해 발표합니다. "
             "매주 시작 5분은 영상 내용 확인 퀴즈로 진행합니다.")
     timeline = "".join(f"<li><b>{d}</b><span>{t}</span></li>" for d, t in C["schedule"][2:])
@@ -154,10 +150,9 @@ def apply_page():
         {field('영상화할 차시 수', f'<select id="sessions">{sessions}</select>')}
         {field('차시당 분량', '<select><option>15분 내외</option><option>25분 내외</option></select>')}
         {field('희망 촬영 시기', '<select id="when"><option value="dec">12월 (방학 전)</option><option value="jan">1월</option><option value="feb">2월</option><option value="mar">3월 (개강 후)</option></select>')}
-        {field('희망 스튜디오', '<select><option>상관없음 (PD 추천)</option><option>강의 촬영 스튜디오</option><option>크로마키 스튜디오</option><option>라이트보드</option></select>')}
+        {field('희망 스튜디오', '<select><option>상관없음 (PD 추천)</option><option>강의 촬영 스튜디오</option><option>크로마키 스튜디오</option></select>')}
       </div>
-      <label class="f" style="margin-top:14px">AI 후반작업 (복수 선택)</label>
-      <div class="svc" style="margin-top:6px">{svc}</div>
+      <p class="later">{icon('cc', 16)}<span><b>AI 후반작업은 2단계 사업에서 제공 예정</b> — AI 자막 · 다국어 더빙 · 요약 · 퀴즈 · 챕터 분할</span></p>
       <label class="f" style="margin-top:14px">수업 중 활동 계획 * — 영상을 본 뒤 강의실에서 무엇을 하나요?<textarea id="plan" rows="3">{plan}</textarea></label>
     </div>
 

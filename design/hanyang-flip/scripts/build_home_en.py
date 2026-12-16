@@ -20,7 +20,7 @@ KO_NOTE = "Korean form · English guide available"
 
 MENU = [("About", "#about"), ("Services", "#services"), ("For Students", "#students"),
         ("Studios", "#studios"), ("FAQ", "#faq")]
-QUICK = [("arrow", "Request Production", f"{DETAIL}#apply", KO_NOTE),
+QUICK = [("arrow", "Request Production", "../apply/apply.html", KO_NOTE),
          ("calendar", "Book a Studio", BOOKING, "AI pre-check · instant confirmation"),
          ("cc", "Multilingual Captions", "#services", "Korean · English · Chinese"),
          ("help", "FAQ", "#faq", "Language, cost, copyright")]

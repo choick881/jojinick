@@ -364,10 +364,8 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu
 .types label small{display:block;color:var(--muted);font-size:12px}
 .types label:has(input:checked){border-color:var(--hy);background:#F1F6FC;box-shadow:inset 0 0 0 1px var(--hy)}
 .types input{margin-top:4px;accent-color:var(--hy)}
-.svc{display:flex;flex-wrap:wrap;gap:8px}
-.svc label{display:flex;align-items:center;gap:6px;border:1px solid #cfd6e1;padding:8px 12px;font-size:14px;cursor:pointer;background:#fff}
-.svc label:has(input:checked){border-color:var(--hy);color:var(--hy);background:#F1F6FC}
-.svc input{accent-color:var(--hy)}
+.later{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;background:var(--ivory);border:1px dashed #cfd6e1;font-size:13px;color:var(--muted)}
+.later b{color:var(--deep)} .later .ic{color:var(--gold);flex:none}
 .full{grid-column:1/-1}
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -420,15 +418,14 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu
 
     <div class="card"><h2><span class="n">3</span>제작 희망</h2>
       <label class="f">콘텐츠 유형</label>
-      <div class="types" id="type" style="margin-top:6px"><label><input type="radio" name="type" data-t="PPT 강의형" checked><span><b>유형1 PPT 강의형</b><small>PPT 위에 설명 · 가장 빠른 제작</small></span></label><label><input type="radio" name="type" data-t="타블릿 판서형"><span><b>유형2 타블릿 판서형</b><small>타블릿에 판서하며 설명</small></span></label><label><input type="radio" name="type" data-t="유리칠판 판서형"><span><b>유형3 유리칠판 판서형</b><small>유리칠판에 판서 · 정면 촬영</small></span></label><label><input type="radio" name="type" data-t="전자칠판 판서형"><span><b>유형4 전자칠판 판서형</b><small>전자칠판에 PPT 판서</small></span></label></div>
+      <div class="types" id="type" style="margin-top:6px"><label><input type="radio" name="type" data-t="PPT 강의형" checked><span><b>유형1 PPT 강의형</b><small>PPT 위에 설명 · 가장 빠른 제작</small></span></label><label><input type="radio" name="type" data-t="타블릿 판서형"><span><b>유형2 타블릿 판서형</b><small>타블릿에 판서하며 설명</small></span></label></div>
       <div class="grid2" style="margin-top:14px">
         <label class="f ">영상화할 차시 수<select id="sessions"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
         <label class="f ">차시당 분량<select><option>15분 내외</option><option>25분 내외</option></select></label>
         <label class="f ">희망 촬영 시기<select id="when"><option value="dec">12월 (방학 전)</option><option value="jan">1월</option><option value="feb">2월</option><option value="mar">3월 (개강 후)</option></select></label>
-        <label class="f ">희망 스튜디오<select><option>상관없음 (PD 추천)</option><option>강의 촬영 스튜디오</option><option>크로마키 스튜디오</option><option>라이트보드</option></select></label>
+        <label class="f ">희망 스튜디오<select><option>상관없음 (PD 추천)</option><option>강의 촬영 스튜디오</option><option>크로마키 스튜디오</option></select></label>
       </div>
-      <label class="f" style="margin-top:14px">AI 후반작업 (복수 선택)</label>
-      <div class="svc" style="margin-top:6px"><label><input type="checkbox" checked><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>AI 자막 (한/영)</label><label><input type="checkbox"><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>AI 다국어 더빙</label><label><input type="checkbox" checked><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>요약 · 퀴즈 자동 생성</label><label><input type="checkbox" checked><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="18" r="1.2"/></svg>챕터 자동 분할</label></div>
+      <p class="later"><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg><span><b>AI 후반작업은 2단계 사업에서 제공 예정</b> — AI 자막 · 다국어 더빙 · 요약 · 퀴즈 · 챕터 분할</span></p>
       <label class="f" style="margin-top:14px">수업 중 활동 계획 * — 영상을 본 뒤 강의실에서 무엇을 하나요?<textarea id="plan" rows="3">영상으로 개념을 먼저 보고, 수업 시간에는 실제 기업 데이터를 조별로 분석해 발표합니다. 매주 시작 5분은 영상 내용 확인 퀴즈로 진행합니다.</textarea></label>
     </div>
 
