@@ -10,6 +10,7 @@ from pathlib import Path
 from site_kit import C, IMG_JS, PLAY, emblem_ph, head, icon, img, logo
 
 OUT = Path(__file__).resolve().parent.parent / "detail"
+APPLY = "../apply/apply.html"
 
 
 def faq_items(cls="faq"):
@@ -767,14 +768,14 @@ def page_final():
 <header class="nav-dk"><div class="w">
   <a class="brand" href="#">{logo('seal', 48)}<span><b>HY FLIP</b><small>한양 플립러닝 콘텐츠 개발 사업</small></span></a>
   <nav>{nav_links()}</nav>{emblem_ph()}
-  <a class="btn gold sm" href="#apply">제작 신청</a>
+  <a class="btn gold sm" href="{APPLY}">제작 신청</a>
 </div></header>
 
 <section class="dk-hero">{img('studio-hero', label='studio-hero (교수 촬영 장면 · 풀블리드)')}<div class="w">
   <div class="rec"><i></i>REC · HY FLIP STUDIO</div>
   <h1>{C['h1'][0]}<br><span>{C['h1'][1]}</span></h1>
   <p class="sub">{C['sub']}</p>
-  <div class="btns"><a class="btn gold" href="#apply">{C['cta1']} {icon('arrow', 18)}</a><a class="btn wline" href="#">{icon('down', 18)} {C['cta2']}</a></div>
+  <div class="btns"><a class="btn gold" href="{APPLY}">{C['cta1']} {icon('arrow', 18)}</a><a class="btn wline" href="#">{icon('down', 18)} {C['cta2']}</a></div>
   <dl class="credits">{credits}</dl>
 </div></section>
 
@@ -801,7 +802,7 @@ def page_final():
 </div></section>
 
 <section class="s alt" id="ai"><div class="w">
-  {sh('05 — AI', 'AI 로 더 빠르고, 더 넓게', '반복 작업은 AI 가, 최종 품질은 사람이 책임집니다.')}
+  {sh('05 — AI · 2단계 예정', 'AI 로 더 빠르고, 더 넓게', '<b>2단계 사업에서 제공 예정</b>입니다. 반복 작업은 AI 가, 최종 품질은 사람이 책임집니다.')}
   <ul class="ai">{ai}</ul>
 </div></section>
 
@@ -825,7 +826,7 @@ def page_final():
 <section class="dk-cta" id="apply">{img('campus-dusk', label='campus-dusk (캠퍼스 야경)')}{logo('seal', 620, 'seal-wm')}<div class="w">
   <div class="eyebrow">APPLY</div>
   <h2>{C['cta_h']}</h2><p>{C['cta_p']}</p>
-  <div class="btns"><a class="btn gold" href="#">{C['cta1']} {icon('arrow', 18)}</a><a class="btn wline" href="#">{icon('down', 18)} {C['cta2']}</a></div>
+  <div class="btns"><a class="btn gold" href="{APPLY}">{C['cta1']} {icon('arrow', 18)}</a><a class="btn wline" href="#">{icon('down', 18)} {C['cta2']}</a></div>
   <small>{C['contact']} (예시)</small>
 </div></section>
 

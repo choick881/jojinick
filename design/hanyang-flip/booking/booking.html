@@ -182,6 +182,9 @@ footer .emblem-ph{color:#9fb3cc} footer p{margin-left:auto;max-width:520px;text-
 }
 @media (max-width:520px){ .dk-frames{grid-template-columns:1fr} }
 
+.lang{font:700 12.5px/1 var(--sans);letter-spacing:.1em;border:1px solid currentColor;padding:8px 9px;border-radius:2px;opacity:.85;flex:none}
+.lang:hover{opacity:1} .nav .lang{color:var(--navy)} .nav-dk .lang{color:#fff}
+@media (max-width:520px){.nav .brand small,.nav-dk .brand small{display:none} .nav .btn.sm,.nav-dk .btn.sm{white-space:nowrap;padding:10px 12px;font-size:13px} .lang{padding:8px 8px;font-size:12px}}
 .dk-hero.tall{min-height:900px} .dk-hero.tall .w{padding-bottom:150px}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 24px 48px rgba(10,46,85,.14);position:relative;z-index:3;margin-top:-80px}
 .quick a{padding:32px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:.2s}
@@ -358,7 +361,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu
 </style>
 </head>
 <body>
-<header class="nav-dk"><div class="w"><a class="brand" href="#"><svg class="logo-mark " viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path fill="var(--mark)" d="M22 20H38V52H62V20H94L104 30V36H78V52H98V66H78V100H62V66H38V100H22Z"/><path fill="var(--accent)" d="M94 20V30H104Z"/></svg><span><b>HY FLIP</b><small>한양 플립러닝 콘텐츠 개발 사업</small></span></a><nav><a href="../detail/detail-final.html#about">사업소개</a><a href="../detail/detail-final.html#process">제작절차</a><a href="../detail/detail-final.html#studio">스튜디오</a><a href="../detail/detail-final.html#cases">제작사례</a><a href="#notice">공지사항</a></nav><span class="emblem-ph " title="실제 교표는 공식 파일로 교체">UNIVERSITY<br>EMBLEM</span><a class="btn gold sm" href="../detail/detail-final.html#apply">제작 신청</a></div></header>
+<header class="nav-dk"><div class="w"><a class="brand" href="#"><svg class="logo-mark " viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path fill="var(--mark)" d="M22 20H38V52H62V20H94L104 30V36H78V52H98V66H78V100H62V66H38V100H22Z"/><path fill="var(--accent)" d="M94 20V30H104Z"/></svg><span><b>HY FLIP</b><small>한양 플립러닝 콘텐츠 개발 사업</small></span></a><nav><a href="../detail/detail-final.html#about">사업소개</a><a href="../detail/detail-final.html#process">제작절차</a><a href="../detail/detail-final.html#studio">스튜디오</a><a href="../detail/detail-final.html#cases">제작사례</a><a href="#notice">공지사항</a></nav><span class="emblem-ph " title="실제 교표는 공식 파일로 교체">UNIVERSITY<br>EMBLEM</span><a class="btn gold sm" href="../apply/apply.html">제작 신청</a><a class="lang" href="../home/home-en.html" lang="en" title="English">EN</a></div></header>
 <section class="band"><div class="ph " data-img="../assets/chroma.png" data-label="GPT 실사 · chroma"></div><div class="w">
   <div class="rec"><i></i>SELF STUDIO · 12 ROOMS</div>
   <h1>셀프 스튜디오 예약</h1>
@@ -384,7 +387,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mu
         <label class="f">소속<input value="경영대학 경영학부"></label>
         <label class="f">과목 (특수수업 승인 과목)<select id="course"></select></label>
         <label class="f">촬영 주차<select id="wkno"><option value="1">1주차</option><option value="2">2주차</option><option value="3">3주차</option><option value="4" selected>4주차</option><option value="5">5주차</option><option value="6">6주차</option><option value="7">7주차</option><option value="8">8주차</option><option value="9">9주차</option><option value="10">10주차</option><option value="11">11주차</option><option value="12">12주차</option><option value="13">13주차</option><option value="14">14주차</option><option value="15">15주차</option></select></label>
-        <label class="f">콘텐츠 유형<select><option>유형1 PPT 강의형</option><option>유형2 타블릿 판서형</option><option>유형3 유리칠판 판서형</option><option>유형4 전자칠판 판서형</option></select></label>
+        <label class="f">콘텐츠 유형<select><option>유형1 PPT 강의형</option><option>유형2 타블릿 판서형</option></select></label>
         <label class="f">분량<select><option>1학점 · 25분 이상</option><option>1.5학점 · 40분 이상</option></select></label>
       </div>
       <label class="f" style="margin-top:14px">강의 교안 (PPT · 16:9 권장)<div class="drop" id="drop"><svg class="ic " viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> 파일을 끌어다 놓거나 눌러서 선택</div></label>
